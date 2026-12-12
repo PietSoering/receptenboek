@@ -1,1 +1,262 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mijn receptenboek</title><style>*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#302b24;font:17px/1.6 system-ui}main{max-width:900px;margin:auto;padding:24px}h1{color:#754425;line-height:1.15}a{color:#754425}section{background:white;border:1px solid #e3d9ca;border-radius:12px;padding:18px;margin:12px 0}li{margin:8px 0}input{width:100%;padding:14px;font:inherit;border:1px solid #bba98f;border-radius:8px}small{color:#766c60}</style></head><body><main><h1>Mijn receptenboek</h1><p>31 recepten · Open een recept en kopieer de URL voor Qudoo.</p><input id="q" type="search" placeholder="Zoek recept of categorie" aria-label="Zoek recepten"><section><h2>Vlees en gevogelte</h2><p><a href="pulled-chicken.html">Pulled chicken met zelfgebakken broodjes en koolsla</a></p><p><a href="riblappen.html">Runderreepjes met ui en donkere jus</a></p><p><a href="schnitzel.html">Wiener schnitzel met champignonsaus</a> <small>· Gereconstrueerd</small></p><p><a href="tacos.html">Taco’s met gehakt en kidneybonen</a> <small>· Gereconstrueerd</small></p><p><a href="bao-buns.html">Bao buns met sticky chicken</a> <small>· Gereconstrueerd</small></p><p><a href="turkse-hotdogs.html">Turkse hotdogs</a> <small>· Gereconstrueerd</small></p><p><a href="schnitzelwraps.html">Wraps met schnitzel</a> <small>· Gereconstrueerd</small></p></section><section><h2>Vis</h2><small>Nog geen recepten</small></section><section><h2>Vegetarisch</h2><p><a href="bloemkoolsteaks.html">Spaanse bloemkoolsteaks</a> <small>· Gereconstrueerd</small></p></section><section><h2>Pasta en rijst</h2><p><a href="kip-pesto.html">Romige kip-pesto pasta</a> <small>· Gereconstrueerd</small></p><p><a href="nasi.html">Nasi goreng</a> <small>· Gereconstrueerd</small></p><p><a href="carbonara.html">Pasta alla carbonara</a> <small>· Gereconstrueerd</small></p></section><section><h2>Stamppotten en ovenschotels</h2><p><a href="jachtschotel.html">Jachtschotel</a></p><p><a href="bloemkoolschotel.html">Bloemkoolschotel met zoete aardappel</a></p><p><a href="wortelstamppot.html">Wortelstamppot met gehaktballen</a> <small>· Gereconstrueerd</small></p><p><a href="gevulde-paprika.html">Gevulde paprika’s met gehakt en rijst</a> <small>· Gereconstrueerd</small></p></section><section><h2>Soepen en salades</h2><p><a href="pompoensoep.html">Romige pompoensoep met kokosmelk</a> <small>· Gereconstrueerd</small></p><p><a href="rosbiefsalade.html">Salade met rosbief en Old Amsterdam</a> <small>· Gereconstrueerd</small></p></section><section><h2>BBQ</h2><p><a href="pulled-chicken.html">Pulled chicken met zelfgebakken broodjes en koolsla</a></p><p><a href="bbq-mais.html">BBQ-maïs met knoflook-kruidenboter</a> <small>· Gereconstrueerd</small></p></section><section><h2>Brood en deeg</h2><p><a href="pizza-biga.html">Pizza met bigadeeg</a> <small>· Gereconstrueerd</small></p><p><a href="pide.html">Turks brood met honing en knoflook</a> <small>· Gereconstrueerd</small></p><p><a href="broodjes.html">Zachte broodjes voor pulled chicken</a></p></section><section><h2>Sauzen en bijgerechten</h2><p><a href="hamburgersaus.html">Zelfgemaakte hamburgersaus</a> <small>· Gereconstrueerd</small></p><p><a href="komkommersalade.html">Zoetzure komkommersalade</a> <small>· Gereconstrueerd</small></p><p><a href="champignonsaus.html">Romige champignonsaus</a> <small>· Gereconstrueerd</small></p><p><a href="mayonaise.html">Zelfgemaakte mayonaise</a> <small>· Gereconstrueerd</small></p><p><a href="ravigotte.html">Koude ravigottesaus</a> <small>· Gereconstrueerd</small></p><p><a href="dressing.html">Honing-mosterd-limoendressing</a> <small>· Gereconstrueerd</small></p><p><a href="sriracha-mayo.html">Sriracha-mayonaise</a> <small>· Gereconstrueerd</small></p></section><section><h2>Taarten en desserts</h2><p><a href="aardbeientaart.html">Aardbeien-slagroomtaart</a> <small>· Gereconstrueerd</small></p><p><a href="limoendessert.html">Limoen-kokosyoghurtdessert</a> <small>· Gereconstrueerd</small></p></section><section><h2>Dranken</h2><p><a href="gluhwein.html">Glühwein voor 25 bekers (5 liter)</a></p></section><script>document.getElementById('q').addEventListener('input',e=>document.querySelectorAll('section').forEach(s=>s.hidden=!s.textContent.toLowerCase().includes(e.target.value.toLowerCase())))</script></main></body></html>
+<!doctype html>
+<html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mijn receptenboek</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#302b24;background:#faf7ef;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:36px clamp(16px,4vw,36px) 60px}
+h1,h2,h3{font-family:Georgia,serif;text-wrap:pretty;margin:0;color:#722137;line-height:1.13}
+h1{font-size:clamp(2.4rem,6.1vw,4.35rem);letter-spacing:-.045em}
+header{margin-bottom:26px}
+header p{margin:12px 0 20px;max-width:62ch}
+.filters{display:grid;grid-template-columns:1fr auto;gap:12px}
+input,select{font:inherit;min-width:0;background:#fffdf9;border:1px solid #baaa96;border-radius:8px;color:#332c26;padding:12px 14px}
+select{max-width:100%}
+:focus-visible{outline:3px solid #ae6523;outline-offset:3px}
+#count{display:block;color:#714636;letter-spacing:.13em;text-transform:uppercase;font-size:.8rem;font-weight:650;margin-bottom:8px}
+section{padding:24px 0 32px;border-top:1px solid #daccb9}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:20px;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
+article{display:flex;flex-direction:column;min-width:0}
+.recipe{text-decoration:none;flex:1}
+.recipe:hover h3{text-decoration:underline;text-underline-offset:4px}
+.recipe img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#ede2d3;border-radius:12px}
+h3{margin:11px 0 5px;color:#3e281e;font-size:clamp(1.17rem,2.3vw,1.42rem);hyphens:auto;overflow-wrap:anywhere;line-height:1.22}
+.under{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 6px}
+small{font-size:.77rem;color:#75665b}
+.save{display:inline-flex;align-items:center;gap:5px;font-weight:600;min-height:44px;color:#812d39;font-size:.92rem;text-decoration:none}
+.save:hover{text-decoration:underline}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}}
+@media(max-width:610px){main{padding-top:22px}.filters{grid-template-columns:1fr;gap:10px}.grid{gap:20px 14px}section{padding:20px 0}h3{font-size:1.09rem}small{font-size:.7rem}.under{flex-direction:column;align-items:flex-start;justify-content:start}article .recipe{flex:0 1 auto}.recipe img{border-radius:8px}}
+@media(max-width:349px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span id="count" role="status">32 recepten</span>
+<h1>Mijn receptenboek</h1>
+<p>Open een recept voor de importlink naar Qudoo. Staat het er al in? Download dan alleen de foto onder het gerecht.</p>
+<div class="filters">
+<input id="q" type="search" placeholder="Zoek een gerecht of categorie" aria-label="Zoek een gerecht of categorie">
+<select id="view" aria-label="Weergave of categorie">
+<option value="groups">Per categorie</option>
+<option value="az">Alle foto’s van A tot Z</option>
+<optgroup label="Categorieën">
+<option value="0">Vlees en gevogelte</option>
+<option value="1">Vis</option>
+<option value="2">Vegetarisch</option>
+<option value="3">Pasta en rijst</option>
+<option value="4">Stamppotten en ovenschotels</option>
+<option value="5">Soepen en salades</option>
+<option value="6">BBQ</option>
+<option value="7">Brood en deeg</option>
+<option value="8">Sauzen en bijgerechten</option>
+<option value="9">Taarten en desserts</option>
+<option value="10">Dranken</option>
+</optgroup>
+</select>
+</div>
+</header>
+<div id="groups">
+<section><h2>Vlees en gevogelte</h2><div class="grid">
+<article data-index="14">
+<a class="recipe" href="pulled-chicken.html"><img src="fotos/pulled-chicken.jpg" width="1536" height="1024" decoding="async" alt=""><h3>Pulled chicken met zelfgebakken broodjes en koolsla</h3></a>
+<div class="under"><a class="save" download="14 - Pulled chicken met zelfgebakken broodjes en koolsla.jpg" href="fotos/pulled-chicken.jpg" aria-label="Download foto 14 van Pulled chicken met zelfgebakken broodjes en koolsla"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 14</a></div>
+</article>
+<article data-index="18">
+<a class="recipe" href="riblappen.html"><img src="fotos/riblappen.jpg" width="1536" height="1024" decoding="async" alt=""><h3>Runderreepjes met ui en donkere jus</h3></a>
+<div class="under"><a class="save" download="18 - Runderreepjes met ui en donkere jus.jpg" href="fotos/riblappen.jpg" aria-label="Download foto 18 van Runderreepjes met ui en donkere jus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 18</a></div>
+</article>
+<article data-index="26">
+<a class="recipe" href="schnitzel.html"><img src="fotos/schnitzel.jpg" width="1536" height="1024" decoding="async" alt=""><h3>Wiener schnitzel met champignonsaus</h3></a>
+<div class="under"><a class="save" download="26 - Wiener schnitzel met champignonsaus.jpg" href="fotos/schnitzel.jpg" aria-label="Download foto 26 van Wiener schnitzel met champignonsaus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 26</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="23">
+<a class="recipe" href="tacos.html"><img src="fotos/tacos.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Taco’s met gehakt en kidneybonen</h3></a>
+<div class="under"><a class="save" download="23 - Taco’s met gehakt en kidneybonen.jpg" href="fotos/tacos.jpg" aria-label="Download foto 23 van Taco’s met gehakt en kidneybonen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 23</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="02">
+<a class="recipe" href="bao-buns.html"><img src="fotos/bao-buns.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Bao buns met sticky chicken</h3></a>
+<div class="under"><a class="save" download="02 - Bao buns met sticky chicken.jpg" href="fotos/bao-buns.jpg" aria-label="Download foto 02 van Bao buns met sticky chicken"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 02</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="25">
+<a class="recipe" href="turkse-hotdogs.html"><img src="fotos/turkse-hotdogs.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Turkse hotdogs</h3></a>
+<div class="under"><a class="save" download="25 - Turkse hotdogs.jpg" href="fotos/turkse-hotdogs.jpg" aria-label="Download foto 25 van Turkse hotdogs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 25</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="28">
+<a class="recipe" href="schnitzelwraps.html"><img src="fotos/schnitzelwraps.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Wraps met schnitzel</h3></a>
+<div class="under"><a class="save" download="28 - Wraps met schnitzel.jpg" href="fotos/schnitzelwraps.jpg" aria-label="Download foto 28 van Wraps met schnitzel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 28</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="20">
+<a class="recipe" href="slavinken.html"><img src="fotos/slavinken.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Slavinken met gebakken aardappelen, sperziebonen met spek en witlofsalade</h3></a>
+<div class="under"><a class="save" download="20 - Slavinken met gebakken aardappelen, sperziebonen met spek en witlofsalade.jpg" href="fotos/slavinken.jpg" aria-label="Download foto 20 van Slavinken met gebakken aardappelen, sperziebonen met spek en witlofsalade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 20</a></div>
+</article>
+</div></section>
+<section><h2>Vis</h2><small>Nog geen recepten</small></section>
+<section><h2>Vegetarisch</h2><div class="grid">
+<article data-index="21">
+<a class="recipe" href="bloemkoolsteaks.html"><img src="fotos/bloemkoolsteaks.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Spaanse bloemkoolsteaks</h3></a>
+<div class="under"><a class="save" download="21 - Spaanse bloemkoolsteaks.jpg" href="fotos/bloemkoolsteaks.jpg" aria-label="Download foto 21 van Spaanse bloemkoolsteaks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 21</a><small>Gereconstrueerd</small></div>
+</article>
+</div></section>
+<section><h2>Pasta en rijst</h2><div class="grid">
+<article data-index="16">
+<a class="recipe" href="kip-pesto.html"><img src="fotos/kip-pesto.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Romige kip-pesto pasta</h3></a>
+<div class="under"><a class="save" download="16 - Romige kip-pesto pasta.jpg" href="fotos/kip-pesto.jpg" aria-label="Download foto 16 van Romige kip-pesto pasta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 16</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="11">
+<a class="recipe" href="nasi.html"><img src="fotos/nasi.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Nasi goreng</h3></a>
+<div class="under"><a class="save" download="11 - Nasi goreng.jpg" href="fotos/nasi.jpg" aria-label="Download foto 11 van Nasi goreng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 11</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="12">
+<a class="recipe" href="carbonara.html"><img src="fotos/carbonara.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Pasta alla carbonara</h3></a>
+<div class="under"><a class="save" download="12 - Pasta alla carbonara.jpg" href="fotos/carbonara.jpg" aria-label="Download foto 12 van Pasta alla carbonara"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 12</a><small>Gereconstrueerd</small></div>
+</article>
+</div></section>
+<section><h2>Stamppotten en ovenschotels</h2><div class="grid">
+<article data-index="08">
+<a class="recipe" href="jachtschotel.html"><img src="fotos/jachtschotel.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Jachtschotel</h3></a>
+<div class="under"><a class="save" download="08 - Jachtschotel.jpg" href="fotos/jachtschotel.jpg" aria-label="Download foto 08 van Jachtschotel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 08</a></div>
+</article>
+<article data-index="04">
+<a class="recipe" href="bloemkoolschotel.html"><img src="fotos/bloemkoolschotel.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Bloemkoolschotel met zoete aardappel</h3></a>
+<div class="under"><a class="save" download="04 - Bloemkoolschotel met zoete aardappel.jpg" href="fotos/bloemkoolschotel.jpg" aria-label="Download foto 04 van Bloemkoolschotel met zoete aardappel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 04</a></div>
+</article>
+<article data-index="27">
+<a class="recipe" href="wortelstamppot.html"><img src="fotos/wortelstamppot.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Wortelstamppot met gehaktballen</h3></a>
+<div class="under"><a class="save" download="27 - Wortelstamppot met gehaktballen.jpg" href="fotos/wortelstamppot.jpg" aria-label="Download foto 27 van Wortelstamppot met gehaktballen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 27</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="05">
+<a class="recipe" href="gevulde-paprika.html"><img src="fotos/gevulde-paprika.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Gevulde paprika’s met gehakt en rijst</h3></a>
+<div class="under"><a class="save" download="05 - Gevulde paprika’s met gehakt en rijst.jpg" href="fotos/gevulde-paprika.jpg" aria-label="Download foto 05 van Gevulde paprika’s met gehakt en rijst"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 05</a><small>Gereconstrueerd</small></div>
+</article>
+</div></section>
+<section><h2>Soepen en salades</h2><div class="grid">
+<article data-index="17">
+<a class="recipe" href="pompoensoep.html"><img src="fotos/pompoensoep.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Romige pompoensoep met kokosmelk</h3></a>
+<div class="under"><a class="save" download="17 - Romige pompoensoep met kokosmelk.jpg" href="fotos/pompoensoep.jpg" aria-label="Download foto 17 van Romige pompoensoep met kokosmelk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 17</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="19">
+<a class="recipe" href="rosbiefsalade.html"><img src="fotos/rosbiefsalade.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Salade met rosbief en Old Amsterdam</h3></a>
+<div class="under"><a class="save" download="19 - Salade met rosbief en Old Amsterdam.jpg" href="fotos/rosbiefsalade.jpg" aria-label="Download foto 19 van Salade met rosbief en Old Amsterdam"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 19</a><small>Gereconstrueerd</small></div>
+</article>
+</div></section>
+<section><h2>BBQ</h2><div class="grid">
+<article data-index="14">
+<a class="recipe" href="pulled-chicken.html"><img src="fotos/pulled-chicken.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Pulled chicken met zelfgebakken broodjes en koolsla</h3></a>
+<div class="under"><a class="save" download="14 - Pulled chicken met zelfgebakken broodjes en koolsla.jpg" href="fotos/pulled-chicken.jpg" aria-label="Download foto 14 van Pulled chicken met zelfgebakken broodjes en koolsla"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 14</a></div>
+</article>
+<article data-index="03">
+<a class="recipe" href="bbq-mais.html"><img src="fotos/bbq-mais.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>BBQ-maïs met knoflook-kruidenboter</h3></a>
+<div class="under"><a class="save" download="03 - BBQ-maïs met knoflook-kruidenboter.jpg" href="fotos/bbq-mais.jpg" aria-label="Download foto 03 van BBQ-maïs met knoflook-kruidenboter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 03</a><small>Gereconstrueerd</small></div>
+</article>
+</div></section>
+<section><h2>Brood en deeg</h2><div class="grid">
+<article data-index="13">
+<a class="recipe" href="pizza-biga.html"><img src="fotos/pizza-biga.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Pizza met bigadeeg</h3></a>
+<div class="under"><a class="save" download="13 - Pizza met bigadeeg.jpg" href="fotos/pizza-biga.jpg" aria-label="Download foto 13 van Pizza met bigadeeg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 13</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="24">
+<a class="recipe" href="pide.html"><img src="fotos/pide.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Turks brood met honing en knoflook</h3></a>
+<div class="under"><a class="save" download="24 - Turks brood met honing en knoflook.jpg" href="fotos/pide.jpg" aria-label="Download foto 24 van Turks brood met honing en knoflook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 24</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="29">
+<a class="recipe" href="broodjes.html"><img src="fotos/broodjes.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Zachte broodjes voor pulled chicken</h3></a>
+<div class="under"><a class="save" download="29 - Zachte broodjes voor pulled chicken.jpg" href="fotos/broodjes.jpg" aria-label="Download foto 29 van Zachte broodjes voor pulled chicken"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 29</a></div>
+</article>
+</div></section>
+<section><h2>Sauzen en bijgerechten</h2><div class="grid">
+<article data-index="30">
+<a class="recipe" href="hamburgersaus.html"><img src="fotos/hamburgersaus.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Zelfgemaakte hamburgersaus</h3></a>
+<div class="under"><a class="save" download="30 - Zelfgemaakte hamburgersaus.jpg" href="fotos/hamburgersaus.jpg" aria-label="Download foto 30 van Zelfgemaakte hamburgersaus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 30</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="32">
+<a class="recipe" href="komkommersalade.html"><img src="fotos/komkommersalade.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Zoetzure komkommersalade</h3></a>
+<div class="under"><a class="save" download="32 - Zoetzure komkommersalade.jpg" href="fotos/komkommersalade.jpg" aria-label="Download foto 32 van Zoetzure komkommersalade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 32</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="15">
+<a class="recipe" href="champignonsaus.html"><img src="fotos/champignonsaus.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Romige champignonsaus</h3></a>
+<div class="under"><a class="save" download="15 - Romige champignonsaus.jpg" href="fotos/champignonsaus.jpg" aria-label="Download foto 15 van Romige champignonsaus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 15</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="31">
+<a class="recipe" href="mayonaise.html"><img src="fotos/mayonaise.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Zelfgemaakte mayonaise</h3></a>
+<div class="under"><a class="save" download="31 - Zelfgemaakte mayonaise.jpg" href="fotos/mayonaise.jpg" aria-label="Download foto 31 van Zelfgemaakte mayonaise"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 31</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="09">
+<a class="recipe" href="ravigotte.html"><img src="fotos/ravigotte.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Koude ravigottesaus</h3></a>
+<div class="under"><a class="save" download="09 - Koude ravigottesaus.jpg" href="fotos/ravigotte.jpg" aria-label="Download foto 09 van Koude ravigottesaus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 09</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="07">
+<a class="recipe" href="dressing.html"><img src="fotos/dressing.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Honing-mosterd-limoendressing</h3></a>
+<div class="under"><a class="save" download="07 - Honing-mosterd-limoendressing.jpg" href="fotos/dressing.jpg" aria-label="Download foto 07 van Honing-mosterd-limoendressing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 07</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="22">
+<a class="recipe" href="sriracha-mayo.html"><img src="fotos/sriracha-mayo.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Sriracha-mayonaise</h3></a>
+<div class="under"><a class="save" download="22 - Sriracha-mayonaise.jpg" href="fotos/sriracha-mayo.jpg" aria-label="Download foto 22 van Sriracha-mayonaise"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 22</a><small>Gereconstrueerd</small></div>
+</article>
+</div></section>
+<section><h2>Taarten en desserts</h2><div class="grid">
+<article data-index="01">
+<a class="recipe" href="aardbeientaart.html"><img src="fotos/aardbeientaart.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Aardbeien-slagroomtaart</h3></a>
+<div class="under"><a class="save" download="01 - Aardbeien-slagroomtaart.jpg" href="fotos/aardbeientaart.jpg" aria-label="Download foto 01 van Aardbeien-slagroomtaart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 01</a><small>Gereconstrueerd</small></div>
+</article>
+<article data-index="10">
+<a class="recipe" href="limoendessert.html"><img src="fotos/limoendessert.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Limoen-kokosyoghurtdessert</h3></a>
+<div class="under"><a class="save" download="10 - Limoen-kokosyoghurtdessert.jpg" href="fotos/limoendessert.jpg" aria-label="Download foto 10 van Limoen-kokosyoghurtdessert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 10</a><small>Gereconstrueerd</small></div>
+</article>
+</div></section>
+<section><h2>Dranken</h2><div class="grid">
+<article data-index="06">
+<a class="recipe" href="gluhwein.html"><img src="gluhwein.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt=""><h3>Glühwein voor 25 bekers (5 liter)</h3></a>
+<div class="under"><a class="save" download="06 - Glühwein voor 25 bekers (5 liter).jpg" href="gluhwein.jpg" aria-label="Download foto 06 van Glühwein voor 25 bekers (5 liter)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Foto 06</a></div>
+</article>
+</div></section>
+</div>
+<section id="az" hidden><h2>Alle foto’s van A tot Z</h2><div class="grid"></div></section>
+<p id="none" hidden>Geen recepten gevonden. Probeer een andere zoekterm.</p>
+</main>
+<script>
+const q = document.getElementById('q');
+const view = document.getElementById('view');
+const grouped = document.getElementById('groups');
+const az = document.getElementById('az');
+const sorted = az.querySelector('.grid');
+const sections = Array.from(grouped.querySelectorAll('section'));
+const clean = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/-/g,' ');
+function update() {
+  const words = clean(q.value).trim().split(/\s+/);
+  const alphabetic = view.value === 'az';
+  const visible = new Map();
+  grouped.hidden = alphabetic;
+  az.hidden = !alphabetic;
+  sections.forEach((section, i) => {
+    const category = clean(section.querySelector('h2').textContent);
+    const enabled = alphabetic || view.value === 'groups' || view.value === String(i);
+    const cards = section.querySelectorAll('article');
+    let n = 0;
+    for (const card of cards) {
+      const match = clean(card.querySelector('h3').textContent)+' '+category+' '+card.dataset.index;
+      const show = enabled && words.every(w => match.includes(w));
+      card.hidden = !show;
+      if (show) { n++; visible.set(card.dataset.index, card); }
+    }
+    section.hidden = !n && !(enabled && !cards.length && words.every(w=>category.includes(w)));
+  });
+  sorted.replaceChildren();
+  if (alphabetic) {
+    for (const id of [...visible.keys()].sort()) sorted.appendChild(visible.get(id).cloneNode(true));
+    az.hidden = visible.size === 0;
+  }
+  document.getElementById('count').textContent = visible.size + (visible.size === 1 ? ' recept' : ' recepten');
+  document.getElementById('none').hidden = visible.size>0 || (!alphabetic && sections.some(s=>!s.hidden));
+}
+q.addEventListener('input',update);
+view.addEventListener('change',update);
+window.addEventListener('pageshow',update);
+update();
+</script>
+</body></html>
